@@ -48,8 +48,14 @@ records the installed pack id, version, manifest hash and artifact hashes.
 3. `packctl.py hash` the staging directory; put the rows into `artifacts`.
 4. Set `status: review`, then `released` with `reviewed_by`.
 5. `packctl.py verify` against the staging directory.
-6. Sign the manifest with the release key (detached Ed25519; see `docs/PACK-FORMAT.md`).
+6. Sign the manifest with the release key (OpenSSL Ed25519; see `docs/PACK-FORMAT.md`).
 7. Publish the bundle as a release asset; commit only the manifest.
+
+```bash
+./tools/packsign.py keygen --out release.pem          # once, offline
+./tools/packsign.py sign dist/.../manifest.json --key release.pem
+./tools/packsign.py verify dist/.../manifest.json --trusted-keys keys/
+```
 
 ## Links
 

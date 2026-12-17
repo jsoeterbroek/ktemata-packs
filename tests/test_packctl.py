@@ -85,7 +85,7 @@ class ManifestTests(unittest.TestCase):
             rows = packctl.hash_tree(root)
             self.assertEqual(rows[0]["path"], "data/a.zim")
             self.assertEqual(rows[0]["kind"], "zim")
-            data = manifest(status="released", reviewed_by="Reviewer",
+            data = manifest(status="released", reviewed_by="Reviewer", key_id="0"*16,
                             artifacts=rows)
             manifest_path = root / "pack.json"
             manifest_path.write_text(json.dumps(data))

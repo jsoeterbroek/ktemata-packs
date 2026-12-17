@@ -49,11 +49,22 @@ AI index directory, then rebuilds `library.xml` and restarts `kiwix.service`.
 
 ## Signing
 
-The release key is an Ed25519 key held offline by the pack publisher. The signature is over the
-canonical JSON bytes of `manifest.json` (UTF-8, keys sorted, no trailing newline). `manifest.json`
-carries no key material; the node ships with trusted public keys and records the key id it used.
-Signing is not implemented in `packctl.py` yet; until it is, a bundle is only as trustworthy as its
-transport. Do not describe an unsigned bundle as verified.
+Implemented in [`tools/packsign.py`](../tools/packsign.py) with OpenSSL 3 Ed25519. The signature is
+detached (`manifest.json.sig`, 64 bytes) over the **canonical JSON** of the manifest: UTF-8, keys
+sorted, compact separators, no trailing newline.
+
+```bash
+./tools/packsign.py keygen --out release.pem        # 0600 private + release.pub
+./tools/packsign.py sign manifest.json --key release.pem
+./tools/packsign.py verify manifest.json --trusted-keys keys/
+```
+
+`sign` adds `key_id` to the manifest before signing: the first 16 hex characters of
+SHA-256(public key SPKI DER). The node trusts a directory of `<key_id>.pem` public keys; an unknown
+id or a modified manifest fails verification. A released manifest must carry `key_id`.
+
+Keep the private key offline. The public key and its `key_id` are published with the pack. Never
+commit `release.pem`.
 
 ## Compatibility
 

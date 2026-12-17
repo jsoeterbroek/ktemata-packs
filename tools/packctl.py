@@ -129,6 +129,11 @@ def check_manifest(data: dict) -> list[str]:
             errors.append("a released pack needs at least one artifact")
         if not data.get("reviewed_by"):
             errors.append("a released pack needs reviewed_by")
+        if not data.get("key_id"):
+            errors.append("a released pack needs key_id (see packs sign)")
+    if "key_id" in data and not (isinstance(data["key_id"], str)
+                                 and re.match(r"^[0-9a-f]{16}$", data["key_id"])):
+        errors.append("key_id must be 16 lowercase hex characters")
     if data.get("status") == "draft" and artifacts:
         errors.append("draft packs must not ship artifacts (set status to review/released)")
     return errors
