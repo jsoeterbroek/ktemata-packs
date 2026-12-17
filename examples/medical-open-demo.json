@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "medical-open-demo",
+  "version": "2026.12",
+  "profile": "medical",
+  "language": "en",
+  "jurisdiction": null,
+  "title": "Open medical reference demo pack",
+  "description": "A draft manifest for openly licensed medical reference content. Licensing must be reviewed per source before a released pack; no archives are shipped here.",
+  "status": "draft",
+  "sources": [
+    {
+      "name": "MedlinePlus",
+      "url": "https://medlineplus.gov/",
+      "licence": "Mostly public domain; some licensed material noted by NLM",
+      "retrieved": "2026-12-17"
+    },
+    {
+      "name": "World Health Organization guidelines",
+      "url": "https://www.who.int/publications/guidelines",
+      "licence": "CC BY-NC-SA 3.0 IGO (check each document)",
+      "retrieved": "2026-12-17"
+    }
+  ],
+  "artifacts": [],
+  "requirements": {
+    "min_node": "0.1",
+    "min_kiwix": "3.7",
+    "disk_gb": 15
+  },
+  "disclaimers": [
+    "Reference only, not medical advice or diagnosis. In an emergency, contact local emergency services.",
+    "Draft manifest: content has not been curated, reviewed or packaged."
+  ],
+  "created": "2026-12-17",
+  "updated": "2026-12-17"
+}

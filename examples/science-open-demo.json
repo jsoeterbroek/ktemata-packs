@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "science-open-demo",
+  "version": "2026.12",
+  "profile": "science",
+  "language": "en",
+  "jurisdiction": null,
+  "title": "Open science demo pack",
+  "description": "A draft manifest for validation: open encyclopaedias, textbooks and public-domain science texts. No archives are shipped in this repository.",
+  "status": "draft",
+  "sources": [
+    {
+      "name": "Wikipedia (English) Kiwix archive",
+      "url": "https://download.kiwix.org/zim/wikipedia/",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    {
+      "name": "Wikibooks (English) Kiwix archive",
+      "url": "https://download.kiwix.org/zim/wikibooks/",
+      "licence": "CC BY-SA 4.0",
+      "retrieved": "2026-12-17"
+    },
+    {
+      "name": "Project Gutenberg",
+      "url": "https://www.gutenberg.org/",
+      "licence": "Public domain (US) / Gutenberg terms",
+      "retrieved": "2026-12-17"
+    }
+  ],
+  "artifacts": [],
+  "requirements": {
+    "min_node": "0.1",
+    "min_kiwix": "3.7",
+    "disk_gb": 120
+  },
+  "disclaimers": [
+    "Draft manifest: content has not been curated, reviewed or packaged."
+  ],
+  "created": "2026-12-17",
+  "updated": "2026-12-17"
+}

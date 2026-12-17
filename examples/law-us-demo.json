@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "law-us-demo",
+  "version": "2026.12",
+  "profile": "law",
+  "language": "en",
+  "jurisdiction": "US",
+  "title": "United States law demo pack",
+  "description": "A draft manifest using public-domain United States sources: the US Code and Supreme Court opinions. No archives are shipped in this repository.",
+  "status": "draft",
+  "sources": [
+    {
+      "name": "United States Code",
+      "url": "https://uscode.house.gov/",
+      "licence": "Public domain (US government edict)",
+      "retrieved": "2026-12-17"
+    },
+    {
+      "name": "Supreme Court opinions",
+      "url": "https://www.supremecourt.gov/opinions/opinions.aspx",
+      "licence": "Public domain (US government edict)",
+      "retrieved": "2026-12-17"
+    }
+  ],
+  "artifacts": [],
+  "requirements": {
+    "min_node": "0.1",
+    "min_kiwix": "3.7",
+    "disk_gb": 20
+  },
+  "disclaimers": [
+    "Reference only, not legal advice. Verify every citation against the official source.",
+    "Draft manifest: content has not been curated, reviewed or packaged."
+  ],
+  "created": "2026-12-17",
+  "updated": "2026-12-17"
+}

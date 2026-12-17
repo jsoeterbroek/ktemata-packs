@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ktemata.org/schema/pack-1.json",
+  "title": "Ktemata content pack manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "id", "version", "profile", "language", "title",
+    "description", "status", "sources", "artifacts", "requirements",
+    "created", "updated"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,63}$",
+      "description": "Stable pack identifier, e.g. law-nl or science-open-en."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]{4}\\.[0-9]{2}(\\.[0-9]+)?$",
+      "description": "Calendar version, e.g. 2026.12."
+    },
+    "profile": {
+      "enum": ["medical", "law", "science", "general", "custom"]
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+    },
+    "jurisdiction": {
+      "type": ["string", "null"],
+      "description": "ISO 3166-1 alpha-2 for law packs; null when not jurisdiction-specific."
+    },
+    "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+    "description": { "type": "string", "minLength": 10, "maxLength": 2000 },
+    "status": { "enum": ["draft", "review", "released"] },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "url", "licence", "retrieved"],
+        "properties": {
+          "name": { "type": "string", "minLength": 2 },
+          "url": { "type": "string", "pattern": "^https?://" },
+          "licence": { "type": "string", "minLength": 2 },
+          "retrieved": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "kind", "size", "sha256"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$"
+          },
+          "kind": { "enum": ["zim", "index", "doc", "media", "other"] },
+          "size": { "type": "integer", "minimum": 0 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    },
+    "requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min_node", "min_kiwix", "disk_gb"],
+      "properties": {
+        "min_node": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$" },
+        "min_kiwix": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$" },
+        "disk_gb": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "disclaimers": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 10 }
+    },
+    "reviewed_by": { "type": "string" },
+    "created": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "updated": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+  }
+}
